@@ -430,7 +430,7 @@ EOF
     echo "    • $GIT_CREDENTIALS"
     echo ""
     echo "  You can now use the gitea-helper.sh functions:"
-    echo "    source ~/.claude/skills/git-gitea/scripts/gitea-helper.sh"
+    echo "    source ~/.omp/agent/skills/claude-skill-git-gitea/scripts/gitea-helper.sh"
     echo "    gitea_help"
     echo ""
 }

@@ -13,7 +13,7 @@ Find and run the setup script:
 
 ```bash
 # Find skill location (may vary by installation)
-SKILL_DIR=$(dirname "$(find ~/.claude/skills -name 'gitea-helper.sh' 2>/dev/null | head -1)")
+SKILL_DIR=$(dirname "$(find ~/.omp/agent/skills -name 'gitea-helper.sh' 2>/dev/null | head -1)")
 ${SKILL_DIR}/setup.sh
 ```
 
@@ -61,7 +61,7 @@ This design ensures:
 Source the helper first, then use these commands:
 
 ```bash
-source ~/.claude/skills/claude-skill-git-gitea/scripts/gitea-helper.sh
+source ~/.omp/agent/skills/claude-skill-git-gitea/scripts/gitea-helper.sh
 ```
 
 | Task | Command |
@@ -94,7 +94,7 @@ curl -s -H "Authorization: token $TOKEN" ".../pulls" | python3 -c "..."
 **Correct pattern:**
 ```bash
 # Right: one-liner with full formatting
-source ~/.claude/skills/claude-skill-git-gitea/scripts/gitea-helper.sh
+source ~/.omp/agent/skills/claude-skill-git-gitea/scripts/gitea-helper.sh
 gitea_list_prs Bill HomeAssistant-compose
 ```
 
@@ -102,12 +102,12 @@ gitea_list_prs Bill HomeAssistant-compose
 
 Source the helper script (auto-detects paths):
 ```bash
-source "$(find ~/.claude/skills -name 'gitea-helper.sh' 2>/dev/null | head -1)"
+source "$(find ~/.omp/agent/skills -name 'gitea-helper.sh' 2>/dev/null | head -1)"
 ```
 
 Or if you know the skill directory:
 ```bash
-source ~/.claude/skills/claude-skill-git-gitea/scripts/gitea-helper.sh
+source ~/.omp/agent/skills/claude-skill-git-gitea/scripts/gitea-helper.sh
 ```
 
 ### Available Functions
@@ -203,7 +203,7 @@ curl -s "${GITEA_URL}/api/v1/user/repos" \
 
 ### Create and Push New Project
 ```bash
-source "$(find ~/.claude/skills -name 'gitea-helper.sh' 2>/dev/null | head -1)"
+source "$(find ~/.omp/agent/skills -name 'gitea-helper.sh' 2>/dev/null | head -1)"
 gitea_init_project my-new-project "Project description"
 git add .
 git commit -m "Initial commit"
@@ -212,13 +212,13 @@ git push -u origin main
 
 ### Clone Existing Repository
 ```bash
-source "$(find ~/.claude/skills -name 'gitea-helper.sh' 2>/dev/null | head -1)"
+source "$(find ~/.omp/agent/skills -name 'gitea-helper.sh' 2>/dev/null | head -1)"
 gitea_clone existing-repo
 ```
 
 ### List All Repositories
 ```bash
-source "$(find ~/.claude/skills -name 'gitea-helper.sh' 2>/dev/null | head -1)"
+source "$(find ~/.omp/agent/skills -name 'gitea-helper.sh' 2>/dev/null | head -1)"
 gitea_list_repos
 ```
 
@@ -228,7 +228,7 @@ Process Renovate bot PRs that update Docker image versions across repositories.
 
 **1. List all pending Renovate PRs:**
 ```bash
-source "$(find ~/.claude/skills -name 'gitea-helper.sh' 2>/dev/null | head -1)"
+source "$(find ~/.omp/agent/skills -name 'gitea-helper.sh' 2>/dev/null | head -1)"
 gitea_list_renovate_prs
 ```
 
@@ -284,7 +284,7 @@ it transparently.
 
 Use the helper (operates on the current repo):
 ```bash
-S=~/.claude/skills/claude-skill-git-gitea/scripts/sops-secrets.sh
+S=~/.omp/agent/skills/claude-skill-git-gitea/scripts/sops-secrets.sh
 "$S" init                              # once per repo: writes .sops.yaml + secrets/
 "$S" add cloudflare CLOUDFLARE_API_TOKEN   # prompts for value; -> secrets/cloudflare.sops.yaml
 "$S" view cloudflare                   # print decrypted
@@ -324,7 +324,7 @@ To change any settings, re-run the setup script (or source the helper and run `g
 ```bash
 # After sourcing helper, the path is shown in output
 # Or find it directly:
-$(dirname "$(find ~/.claude/skills -name 'gitea-helper.sh' 2>/dev/null | head -1)")/setup.sh
+$(dirname "$(find ~/.omp/agent/skills -name 'gitea-helper.sh' 2>/dev/null | head -1)")/setup.sh
 ```
 
 Existing values are shown as defaults - press Enter to keep them.
