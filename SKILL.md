@@ -95,7 +95,7 @@ curl -s -H "Authorization: token $TOKEN" ".../pulls" | python3 -c "..."
 ```bash
 # Right: one-liner with full formatting
 source ~/.omp/agent/skills/claude-skill-git-gitea/scripts/gitea-helper.sh
-gitea_list_prs Bill HomeAssistant-compose
+gitea_list_prs Bill home-assistant-compose
 ```
 
 ## Using the Helper Functions
